@@ -3,8 +3,7 @@ PRAGMA foreign_keys = ON;
 -- 1. Профессия для новых пользователей (добавляем при необходимости)
 INSERT OR IGNORE INTO occupations (name) VALUES ('student');
 
--- 2. Пять новых пользователей (вы + 4 соседа по списку группы)
--- Замените ФИО и email на реальные (свой email должен совпадать в блоке отзывов ниже)
+-- 2. Пять новых пользователей
 INSERT INTO users (name, email, gender, register_date, occupation_id)
 SELECT 'Кудряшов А.А.', 'artem060805@mail.ru', 'male', date('now'), o.id
 FROM occupations o WHERE o.name = 'student'
